@@ -1,24 +1,270 @@
-# Compiled class file
-*.class
+HTMLFiles:
+index.html:
+<!DOCTYPEhtml>
+<!--
+Tochangethislicenseheader,chooseLicense HeadersinProjectProperties.
+To change this template file, choose Tools | Templatesandopen thetemplatein theeditor.
+-->
+<html>
+<head>
+<title>TODOsupplyatitle</title>
+<metacharset="UTF-8">
+<metaname="viewport"content="width=device-width,initial-scale=1.0">
+<style>
+.container
+{
 
-# Log file
-*.log
+width: 100%;height:50px;
+background:darkgray;
+}
+li
+{
+float:left;
+ 
+text-decoration: none;list-style:none;
+padding:10px10px 10px;
+}
 
-# BlueJ files
-*.ctxt
+li a{
+color:white;
+text-decoration:none;
 
-# Mobile Tools for Java (J2ME)
-.mtj.tmp/
+}
+</style>
+</head>
+<body>
+<div class ="container">
+<nav>
+<ul>
+<li><ahref="index.html">HOME</a></li>
+<li><ahref="index.html">ABOUT</a></li>
+<li><ahref="index.html">CONTACT</a></li>
+<listyle="float:right;"><ahref="register.jsp">REGISTER</a></li>
+<listyle="float:right;"><ahref="login.jsp">LOGIN</a></li>
+<li><ahref="index.html">OURSERVICES</a></li>
+</ul>
+</nav>
+</div>
+</body>
+</html>
+ 
 
-# Package Files #
-*.jar
-*.war
-*.nar
-*.ear
-*.zip
-*.tar.gz
-*.rar
+JSPFiles:
+register.jsp:
+<%--
+Document:register
+Created on: 15 Nov, 2023, 6:15:40 PMAuthor:Daniel
+--%>
+<%@pagecontentType="text/html"pageEncoding="UTF-8"%>
+<!DOCTYPEhtml>
+<html>
+<head>
+<metahttp-equiv="Content-Type"content="text/html;charset=UTF-8">
+<title>JSPPage</title>
+<style>
+.registerconatiner
+{
 
-# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
-hs_err_pid*
-replay_pid*
+width: 100%;height: auto;
+text-align:center;
+}
+
+</style>
+</head>
+<body>
+<divclass="registerconatiner">
+<formmethod="post"action="register">
+ 
+<label>FullName:</label><br/>
+<input type="text" placeholder="ENTER YOUR NAME" name="fname"required=""><br/>
+<label>UserName:</label><br/>
+<input type="text" placeholder="ENTER USER NAME" name="uname"required=""><br/>
+<label>Email:</label><br/>
+<input type="email" placeholder="ENTER YOUR EMAIL"name="email"required=""><br/>
+<label>Password:</label><br/>
+<input type="password" placeholder="ENTER YOUR PASSWORD"name="pswd"required=""><br/>
+<spanstyle="display:none">EnterMinimum8characters</span>
+<label>ConfirmPassword:</label><br/>
+<input type="password" placeholder=" RECONFIRM PASSWORD"name="cfmpswd"required=""><br/>
+<span style="display: none">Both the passwords shouldmatch</span><br/>
+<inputtype="submit"value="Register"><br/>
+</form>
+</div>
+</body>
+</html>
+
+
+login.jsp:
+<%--
+Document:login
+Createdon:16Nov,2023,1:01:26PM
+ 
+Author:Daniel
+--%>
+<%@pagecontentType="text/html"pageEncoding="UTF-8"%>
+<!DOCTYPEhtml>
+<html>
+<head>
+<metahttp-equiv="Content-Type"content="text/html;charset=UTF-8">
+<title>JSPPage</title>
+</head>
+<bodyalign="center">
+<formmethod="post"action="login">
+<label>UserName:</label><br/>
+<input type="text" placeholder="ENTER USER NAME" name="uname"required=""><br/>
+<label>Password:</label><br/>
+<input type="password" placeholder="ENTER YOUR PASSWORD"name="pswd"required=""><br/><br/>
+<inputtype="submit"value="Login"><br/>
+</form>
+</body>
+</html>
+
+
+error.jsp:
+<%--
+Document:error
+Created on: 16 Nov, 2023, 1:32:41 PMAuthor:Daniel
+ 
+--%>
+<%@pagecontentType="text/html"pageEncoding="UTF-8"%>
+<!DOCTYPEhtml>
+<html>
+<head>
+<metahttp-equiv="Content-Type"content="text/html;charset=UTF-8">
+<title>JSPPage</title>
+</head>
+<body>
+<h1align="center">InvalidLoginCredentials,</h1>
+<h1align="center">tryagainwiththeCorrectlogincredentials!!</h1>
+<center><ahref="login.jsp"><button>Login</button></a></center>
+</body>
+</html>
+
+
+SERVLETS(.JavaFiles):
+register.java:
+packageController;
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.sql.Connection;
+importjava importjava.sql.DriverManager;
+import java.sql.PreparedStatement;importjava.sql.SQLException;
+import javax.servlet.RequestDispatcher;import javax.servlet.ServletException;import javax.servlet.annotation.WebServlet;importjavax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;importjavax.servlet.http.HttpServletResponse;
+
+@WebServlet(name = "register", urlPatterns = {"/register"})publicclass registerextendsHttpServlet
+{
+protected void processRequest(HttpServletRequest request,HttpServletResponseresponse)
+throws ServletException, IOException {response.setContentType("text/html;charset=UTF-8");try(PrintWriterout=response.getWriter()) {
+}
+
+} 
+
+@Override
+protected void doGet(HttpServletRequest request, HttpServletResponseresponse)
+throwsServletException,IOException{
+
+}
+@Override
+protected void doPost(HttpServletRequest request, HttpServletResponseresponse)
+throws ServletException, IOException {PrintWriterout=response.getWriter();
+
+String fullname = request.getParameter("fname");String username = request.getParameter("uname");Stringemail=request.getParameter("email");Stringpassword=request.getParameter("pswd");
+Stringconfirmpassword=request.getParameter("cfmpswd");
+
+
+try{
+Connectioncon;
+Class.forName("com.mysql.jdbc.Driver");con =
+DriverManager.getConnection("jdbc:mysql://localhost:3306/registration", "root","root");
+System.out.println("ConnectedtoDatabase");
+String sql = "INSERT INTO register (fullname, username, email,password,confirmpassword) VALUES(?,?,?,?,?)";
+PreparedStatement pst = con.prepareStatement(sql);pst.setString(1,fullname);
+
+pst.setString(2
+username);pst.setString(3, email);pst.setString(4, password);pst.setString(5, confirmpassword);pst.executeUpdate();
+System.out.println("RegsitationSuccess");
+RequestDispatcher rd = request.getRequestDispatcher("index.html");rd.forward(request,response);
+}
+
+catch(Exceptione)
+{
+
+System.out.println("Error::"+e.getMessage());
+}
+}
+
+@Override
+publicStringgetServletInfo()
+{
+return"Shortdescription";
+}
+}
+login.java:
+packageController;
+import java.io.IOException;
+importjava.io.PrintWriter;
+importjava.sql.Connection;
+import java.sql.DriverManager;importjava.sql.ResultSet;
+import java.sql.PreparedStatement;import javax.servlet.RequestDispatcher;importjavax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;importjavax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;importjavax.servlet.http.HttpServletResponse;
+@WebServlet(name = "login_1", urlPatterns = {"/login_1"})publicclass login extends HttpServlet
+{
+protected void processRequest(HttpServletRequest request,HttpServletResponseresponse)
+throws ServletException, IOException {response.setContentType("text/html;charset=UTF-8");try(PrintWriterout=response.getWriter()) {
+}
+
+}
+
+
+
+
+@Override
+protected void doGet(HttpServletRequest request, HttpServletResponseresponse)
+throws ServletException, IOException {processRequest(request,response);
+}
+{
+processRequest(request,response);
+}
+
+
+protected void doPost(HttpServletRequest request, HttpServletResponseresponse)
+throws ServletException, IOException {PrintWriterout=response.getWriter();
+String username = request.getParameter("uname");Stringpassword=request.getParameter("pswd");
+
+try{
+Connectioncon;
+Class.forName("com.mysql.jdbc.Driver");con =
+DriverManager.getConnection("jdbc:mysql://localhost:3306/registration", "root","root");
+String sql = "SELECT * FROM register WHERE username = ? ANDpassword=?";
+PreparedStatement pst = con.prepareStatement(sql);pst.setString(1,username);
+pst.setString(2, password);ResultSetrs=pst.executeQuery();
+if(rs.next())
+
+{
+System.out.println("Login Success");RequestDispatcherrd =
+request.getRequestDispatcher("index.html");rd.forward(request,response);
+}
+else
+
+System.out.println("LoginFailed");
+RequestDispatcher rd =request.getRequestDispatcher("error.jsp");
+rd.forward(request,response);
+
+}
+}
+
+catch(Exceptione)
+{
+
+System.out.println("SQLError:"+e.getMessage());
+}
+}
+
+@Override
+publicStringgetServletInfo()
+{
+return"Login Servlet";
+}
+}
